@@ -4,32 +4,38 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
+- STEP 3 の plan の最後の行：+ website_bucket_name        = (known after apply)
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
-
+うまくできなかった
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行：website_bucket_name = "simplechat-web-9f4140ebacf28789ecc36d7863" 
+- STEP 4 の `cloudfront_distribution_id`："E625R79YCOGZJ"
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401 
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
+Using model: us.amazon.nova-lite-v1:0
 
 ```text
-
+Q:今日の天気は？
+A:申し訳ありませんが、現在の天気についてはリアルタイムの情報を提供することができません。天気予報は地域によって大きく異なるため、お住まいの地域や関心のある場所の最新の天気情報は、天気予報ウェブサイトやアプリ、お住まいの地域の気象機関のウェブサイトなどでご確認ください。例えば、日本の場合は「tenki.jp」や「Yahoo!天気」、気象庁のウェブサイトなどが役立ちます。
 ```
 
 - 気づき・疑問：
+今日の天気を質問したときに、他のチャットと同じようになぜ結果が返ってこないのかが理解できなかった。
+AIに聞いたら、Web検索や外部APIを呼び出す仕組みが組み込まれていないからということで、素のLLMとGeminiなどの普段使っているものとの違いが実感できた。
 
 ## 宿題
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
-- やったこと：
+- どこまで進んだか：基礎
+- やったこと：デプロイして認証が問題ないか確認した上で、チャットにいくつか質問をした上で、月額の費用を試算してみた。
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
+　月額試算：１００人が月１０回使う想定
 - AI ツールを使った箇所と、自分で確かめた範囲：
+　・実習中のエラーの解消（ログや月額試算のやり方
 - 気づき・疑問：
 
 ### 実装 の記録
